@@ -6,7 +6,16 @@ export default function ProtectedRoute({ children }) {
   const [session, setSession] = useState(undefined);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (error) console.error("Supabase auth error:", error);
+        setSession(data?.session || null);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch Supabase session:", err);
+        setSession(null);
+      });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
       setSession(s);
