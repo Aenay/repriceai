@@ -1,0 +1,241 @@
+/* ---- History Page ---- */
+.hist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hist-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.hist-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  color: var(--clr-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.hist-filter-btn:hover {
+  border-color: rgba(99,102,241,0.3);
+  color: var(--clr-text);
+  background: rgba(99,102,241,0.06);
+}
+
+.hist-filter-btn--active {
+  background: rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.35);
+  color: var(--clr-primary-light);
+  font-weight: 600;
+}
+
+.hist-filter-count {
+  background: rgba(255,255,255,0.08);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--clr-text-muted);
+}
+
+.hist-filter-btn--active .hist-filter-count {
+  background: rgba(99,102,241,0.2);
+  color: var(--clr-primary-light);
+}
+
+/* Grid */
+.hist-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cards */
+.hist-card {
+  display: block;
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 24px;
+  text-decoration: none;
+  transition: all 200ms ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.hist-card:hover {
+  border-color: rgba(99,102,241,0.3);
+  background: rgba(99,102,241,0.04);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.hist-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hist-card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hist-cat-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--clr-border);
+}
+
+.hist-card-info {
+  min-width: 0;
+}
+
+.hist-device-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.hist-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hist-age, .hist-date {
+  font-size: 0.775rem;
+  color: var(--clr-text-muted);
+}
+
+.hist-date::before {
+  content: "•";
+  margin-right: 8px;
+}
+
+.hist-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.hist-price {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.hist-range {
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  white-space: nowrap;
+}
+
+.hist-delete {
+  margin-top: 6px;
+  opacity: 0;
+  transition: opacity 200ms ease !important;
+}
+
+.hist-card:hover .hist-delete {
+  opacity: 1;
+}
+
+/* Mini price bar at bottom of card */
+.hist-price-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 2px;
+  position: relative;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.hist-price-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--grad-primary);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+/* Empty state */
+.hist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 80px 24px;
+  text-align: center;
+  opacity: 0;
+}
+
+.hist-empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(99,102,241,0.08);
+  border: 1px solid rgba(99,102,241,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-primary-light);
+  animation: float 3s ease-in-out infinite;
+}
+
+.hist-empty h2 {
+  font-size: 1.5rem;
+  color: var(--clr-text);
+}
+
+.hist-empty p {
+  color: var(--clr-text-secondary);
+  max-width: 320px;
+}
+
+@media (max-width: 640px) {
+  .hist-card-inner { flex-wrap: wrap; }
+  .hist-card-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+  .hist-delete { opacity: 1 !important; }
+  .hist-price { font-size: 1.1rem; }
+}
