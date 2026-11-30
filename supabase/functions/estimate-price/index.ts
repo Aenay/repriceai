@@ -86,7 +86,7 @@ Instructions:
 8. Do NOT claim the price is guaranteed — it is an estimate`;
 
     // 5. Call Gemini with structured JSON output
-    const modelName = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash";
+    const modelName = Deno.env.get("GEMINI_MODEL") ?? "gemini-4-hydrogen";
 
     const geminiRes = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
